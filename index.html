@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remembrance Day 3D Scene</title>
+
+
+    <!-- link to a-frame library- CDN -->
+    <script src="//aframe.io/releases/1.1.0/aframe.min.js"></script>
+
+    <!------- extras library --------->
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.6.0/dist/aframe-extras.min.js"></script>
+
+    <!--library for events setting on panels-->
+    <script src="https://unpkg.com/aframe-event-set-component@5.x.x/dist/aframe-event-set-component.min.js"></script>
+
+    <!--environment component-->
+    <!--https://github.com/supermedium/aframe-environment-component-->
+    <script src="//unpkg.com/aframe-environment-component@1.0.0/dist/aframe-environment-component.min.js"></script>
+
+    <!---------- js ---------->
+    <script src="js/customFunctions.js"></script>
+
+
+        
+    <!--Environment Component-->
+
+</head>
+<body>
+
+        <!-- all 3D elements go inside of a scene tag-->
+    
+        <a-scene background="color: #87CEEB">
+
+    
+ <!---------------------- PRELOADING FILES ------------------------------->
+    
+    <a-assets>
+
+            <!---- 3D Models ----->
+    
+        <a-asset-item id="groundMesh" src="3dAssets/models/groundMesh/groundMesh.gltf"></a-asset-item>
+        <a-asset-item id="memorialStone" src="3dAssets/models/memorialStone/memorialStone.gltf"></a-asset-item>
+        <a-asset-item id="candle" src="3dAssets/models/candle/candle.gltf"></a-asset-item>
+        <a-asset-item id="flag" src="3dAssets/models/canadianFlag/CanadianFlag.gltf"></a-asset-item>
+        <a-asset-item id="cross" src="3dAssets/models/cross/cross.gltf"></a-asset-item>
+        <a-asset-item id="helmet" src="3dAssets/models/soldierHelmet/soldierHelmet.gltf"></a-asset-item>
+        <a-asset-item id="flower" src="3dAssets/models/flower/flower.gltf"></a-asset-item>
+ 
+    </a-assets>
+
+    <a-entity environment="preset: forest;"></a-entity> 
+
+
+    <!--------------------------- CAMERA RIG ------------------------------>
+
+        <a-entity id="rig"
+            movement-controls="constraintToNavMesh:true">
+
+                <!--add a camera-->
+                <a-entity camera position="0 1.6 0" look-controls>
+                    <a-cursor id="ring" 
+                    color="#0BFBFF" 
+                    sound="on:click; src:#clickSound">
+                    </a-cursor>
+                </a-entity>
+        </a-entity>
+
+    <!-------------------------------- Audio --------------------------------------->
+
+        <audio id="clickSound" src="3dAssets/audio/click.ogg"></audio>
+        <audio id="solemn" src="3dAssets/audio/solemn-background-music-336293.mp3"></audio>
+
+    <!--------------------------- Preload images -------------------------->
+
+     <img id="posterPoppy" src="3dAssets/images/posters/posterPoppy.png">
+     <img id="posterDate" src="3dAssets/images/posters/posterDate.png">
+     <img id="posterWho" src="3dAssets/images/posters/posterWho.png">
+     <img id="posterSymbol" src="3dAssets/images/posters/posterSymbol.png">
+     <img id="posterThankyou" src="3dAssets/images/posters/posterThankyou.png">
+     <img id="remembranceDay" src="3dAssets/images/posters/Remembrance day.png">
+    
+
+    <!---------------------------------- Lights ------------------------------------->
+
+    <a-entity light="type:directional; color: #FFFFFF; intensity:1" position="2 4 3"></a-entity>
+
+    <!-------------------------------------------------------  BUILDING THE SCENE -------------------------------------------------------->
+
+         
+        <!---------------- Ground Mesh --------------->
+
+
+        <a-entity id="ground" 
+        gltf-model="#groundMesh" 
+        scale="3.27 1.42 3.74" 
+        position="0.00136 0.00349 0" 
+        rotation="0 -90 0" 
+        nav-mesh="true" 
+        visible="true">
+        </a-entity>
+
+
+        <!---------------- Memorial Stone --------------->
+
+    
+        <a-entity id="stone" 
+        gltf-model="#memorialStone" 
+        position="1.53469 0.66389 4.66964" 
+        scale="1.46 1.2 1.85" 
+        shadow="cast:true" 
+        sound="src:#clickSound; autoplay=false"
+        event-set__mouseenter="_target: #ring; color: #00EAFB; scale: 1.5 1.5 1.5" 
+        event-set__mouseleave="_target: #ring; color: #D311C3FF; scale: 1 1 1"
+        event-set__click="target:#posterFrame2; position: 1 1 1">
+        </a-entity> 
+
+        <a-box id="posterFrame2" 
+        height="1.5" 
+        width="1" 
+        depth="0.01" 
+        position="2.1 -1.2 1.2"
+        material="shader: flat; src: #posterDate"
+        geometry="" 
+        rotation="0 51 0"
+        event-set__mouseenter="_target: #ring; color: #FB0BFF; scale: 1.5 1.5 1.5" 
+        event-set__mouseleave="_target: #ring; color: #0BFBFF; scale: 1 1 1"
+        event-set__click="target:#posterFrame2; position: 1 1 1">
+        </a-box>
+        
+<!-- 
+ animation__reveal="property:position; to: 2 1 1; dur: 2000; startEvents:runP1Animation;"
+        animation__hide="property:position; to: 2 -1 1; dur: 2000; startEvents:click;"> -->
+
+
+
+        <!--------------- Candle ----------------------->
+
+
+        <a-entity id="Candle" 
+        gltf-model="#candle" 
+        position="1.24186 0.50887 3.81897" 
+        scale="0.94 1.88 1"
+        shadow="cast:true" 
+        event-set__mouseenter="_target: #ring; color: #00EAFB; scale: 1.5 1.5 1.5" 
+        event-set__mouseleave="_target: #ring; color: #D311C3FF; scale: 1 1 1"
+        event-set__click="_target:#posterFrame3; position: 2.1 1.2 1.2"
+        trigger-poster1-click>
+        </a-entity>
+
+
+        <a-box id="posterFrame3" 
+        height="1" 
+        width="1" 
+        depth="0.01" 
+        position="-0.06127 2.97041 -0.48767" 
+        geometry="" 
+        material="shader: flat; src: #posterThankyou"
+        rotation="0.51 0 0" 
+        scale="2.73 2.98 1.66"
+        event-set__mouseenter="_target: #ring; color: #FB0BFF; scale: 1.5 1.5 1.5" 
+        event-set__mouseleave="_target: #ring; color: #0BFBFF; scale: 1.1 1.1 1.1" 
+        animation__reveal="property:position; to: 2.1 1.2 1.2; dur: 2000; startEvents:runP1Animation;"
+        animation__hide="property:position; to: 2.1 -1.2 1.2; dur: 2000; startEvents:click;"
+        event-set__click="position: 2.1 -1.2 1.2">
+        </a-box>
+
+
+        <!---------------- Canadian flag ---------------->
+
+        
+        <a-entity id="canadianFlag" 
+        gltf-model="#flag" 
+        position="0.698 0.78521 2.12618" 
+        scale="1.3 1.3 1.3"
+        event-set__mouseenter="_target: #ring; color: #00EAFB; scale: 1.5 1.5 1.5" 
+        event-set__mouseleave="_target: #ring; color: #D311C3FF; scale: 1 1 1"
+        event-set__click="_target:#posterFrame5; position: 2.1 1.2 1.2"
+        trigger-poster1-click>
+        </a-entity>
+
+
+        <a-box id="posterFrame5" visible="false" 
+        height="1" 
+        width="1" 
+        depth="0.01" 
+        position="2.39313 3.12879 5.12295" 
+        geometry="" 
+        material="shader: flat; src: #posterPoppy"
+        rotation="0.51 0 0" 
+        event-set__mouseenter="_target: #ring; color: #FB0BFF; scale: 1.5 1.5 1.5" 
+        event-set__mouseleave="_target: #ring; color: #0BFBFF; scale: 1.1 1.1 1.1" 
+        animation__reveal="property:position; to: 2.1 1.2 1.2; dur: 2000; startEvents:runP1Animation;"
+        animation__hide="property:position; to: 2.1 -1.2 1.2; dur: 2000; startEvents:click;"
+        event-set__click="position: 2.1 -1.2 1.2">
+        </a-box>
+    
+
+        <!--------------- Cross ----------------------->
+
+
+        <a-entity id="Cross" 
+        gltf-model="#cross" 
+        position="1.06219 0.68938 3.50714" 
+        scale="1.0 1.0 1.0"
+        shadow="cast:true" 
+        event-set__mouseenter="_target: #ring; color: #00EAFB; scale: 1.5 1.5 1.5" 
+        event-set__mouseleave="_target: #ring; color: #D311C3FF; scale: 1 1 1"
+        event-set__click="_target:#posterFrame4; position: 2.1 1.2 1.2"
+        trigger-poster1-click>
+        </a-entity>
+       
+
+        <a-box id="posterFrame4" 
+        height="1" 
+        width="1" 
+        depth="0.01" 
+        position="-0.06127 2.97041 -0.48767" 
+        geometry="" 
+        material="shader: flat; src: #posterSymbol"
+        rotation="0.51 0 0" 
+        scale="2.73 2.98 1.66"
+        event-set__mouseenter="_target: #ring; color: #FB0BFF; scale: 1.5 1.5 1.5" 
+        event-set__mouseleave="_target: #ring; color: #0BFBFF; scale: 1.1 1.1 1.1" 
+        animation__reveal="property:position; to: 2.1 1.2 1.2; dur: 2000; startEvents:runP1Animation;"
+        animation__hide="property:position; to: 2.1 -1.2 1.2; dur: 2000; startEvents:click;"
+        event-set__click="position: 2.1 -1.2 1.2">
+        </a-box>
+
+
+         <!--------------- Lest We Forget ----------------------->
+
+    
+        <a-text value="Lest We Forget" font="https://cdn.aframe.io/fonts/Exo2Bold.fnt" color="red" position="-0.69053 0.84419 3.73105" width="4" text="">
+        </a-text>
+
+
+        <!--------------- Memorial Sign --------------------->
+
+    
+        <a-box position="-0.0528 3.00672 -0.56465" depth="0.100" color="#c2bfb8" material="" geometry="" scale="3.16 3.35 1.13">
+        </a-box>
+
+
+        <!--------------- Soldier's Helmet --------------->
+
+
+        <a-entity id="soldierHelmet" 
+        gltf-model="#helmet" 
+        position="0.90959 0.80477 5.13239" 
+        scale=""
+        event-set__mouseenter="_target: #ring; color: #00EAFB; scale: 1.5 1.5 1.5" 
+        event-set__mouseleave="_target: #ring; color: #D311C3FF; scale: 1 1 1"
+        event-set__click="_target:#posterFrame6; position: 2.1 1.2 1.2"
+        trigger-poster1-click>
+        </a-entity>
+       
+        <a-box id="posterFrame6" 
+        height="1" 
+        width="1" 
+        depth="0.01" 
+        position="-0.06127 2.97041 -0.48767" 
+        geometry="" 
+        material="shader: flat; src: #posterWho"
+        rotation="0.51 0 0" 
+        scale="2.73 2.98 1.66"
+        event-set__mouseenter="_target: #ring; color: #FB0BFF; scale: 1.5 1.5 1.5" 
+        event-set__mouseleave="_target: #ring; color: #0BFBFF; scale: 1.1 1.1 1.1" 
+        animation__reveal="property:position; to: 2.1 1.2 1.2; dur: 2000; startEvents:runP1Animation;"
+        animation__hide="property:position; to: 2.1 -1.2 1.2; dur: 2000; startEvents:click;"
+        event-set__click="position: 2.1 -1.2 1.2">
+        </a-box>
+
+
+        <!--------------- Flower ----------------------->
+
+        
+        <a-entity id="Flower1" gltf-model="#flower" position="2.10166 0.29804 2.53311" scale="0.43 0.24 0.51" 
+        animation__wind="property: rotation; dir: alternate; from: 0 0 -3; to: 0 0 6; dur: 3000; easing: easeInOutSine; loop: true;"></a-entity>
+        
+        <a-entity id="Flower2" gltf-model="#flower" position="3.04254 0.24651 3.64649" scale="0.43 0.24 0.51"
+        animation__wind="property: rotation; dir: alternate; from: 0 0 -3; to: 0 0 6; dur: 3000; easing: easeInOutSine; loop: true;"></a-entity>
+
+        <a-entity id="Flower3" gltf-model="#flower" position="2.87978 0.32294 2.30315" scale="0.43 0.24 0.51"
+        animation__wind="property: rotation; dir: alternate; from: 0 0 -3; to: 0 0 6; dur: 3000; easing: easeInOutSine; loop: true;"></a-entity>
+
+        <a-entity id="Flower4" gltf-model="#flower" position="2.55897 0.1839 3.069" scale="0.43 0.24 0.51"
+        animation__wind="property: rotation; dir: alternate; from: 0 0 -3; to: 0 0 6; dur: 3000; easing: easeInOutSine; loop: true;"></a-entity>
+
+        <a-entity id="Flower5" gltf-model="#flower" position="2.00389 0.11602 3.51879" scale="0.43 0.24 0.51"
+        animation__wind="property: rotation; dir: alternate; from: 0 0 -3; to: 0 0 6; dur: 3000; easing: easeInOutSine; loop: true;"></a-entity>
+
+        <a-entity id="Flower6" gltf-model="#flower" position="-2.19153 0.39418 3.66055" scale="0.43 0.24 0.51"
+        animation__wind="property: rotation; dir: alternate; from: 0 0 -3; to: 0 0 6; dur: 3000; easing: easeInOutSine; loop: true;"></a-entity>
+
+        <a-entity id="Flower7" gltf-model="#flower" position="-2.15041 0.41028 2.62606" scale="0.43 0.24 0.51"
+        animation__wind="property: rotation; dir: alternate; from: 0 0 -3; to: 0 0 6; dur: 3000; easing: easeInOutSine; loop: true;"></a-entity>
+
+        <a-entity id="Flower8" gltf-model="#flower" position="-2.68892 0.43964 3.12061" scale="0.43 0.24 0.51"
+        animation__wind="property: rotation; dir: alternate; from: 0 0 -3; to: 0 0 6; dur: 3000; easing: easeInOutSine; loop: true;"></a-entity>
+
+        <a-entity id="Flower9" gltf-model="#flower" position="-3.21952 0.38641 3.70091" scale="0.43 0.24 0.51"
+        animation__wind="property: rotation; dir: alternate; from: 0 0 -3; to: 0 0 6; dur: 3000; easing: easeInOutSine; loop: true;"></a-entity>
+
+        <a-entity id="Flower10" gltf-model="#flower" position="-2.87395 0.54282 2.25823" scale="0.43 0.24 0.51"
+        animation__wind="property: rotation; dir: alternate; from: 0 0 -3; to: 0 0 6; dur: 3000; easing: easeInOutSine; loop: true;"></a-entity>>
+
+    
+        <!------------------------- Poster ----------------------------->
+
+
+        <!----------- Remembrance Day ------------>
+
+        <a-box id="posterFrame1" 
+        height="1" 
+        width="1" 
+        depth="0.01" 
+        position="-0.06127 2.97041 -0.48767" 
+        geometry="" 
+        material="shader: flat; src: #remembranceDay" 
+        sound="src:#solemn; autoplay:true; loop:true"
+        rotation="0.51 0 0" 
+        scale="2.73 2.98 1.66">
+        </a-box>
+    
+        <!------------------ Trees  ------------------->
+
+        <a-entity id="trees"> 
+
+        <!-- Tree 1 -->
+        <a-cylinder position="-8 1 -3" radius="0.3" height="2" color="#8D6E63"></a-cylinder>
+        <a-sphere position="-8 3 -3" radius="1.2" color="#2E7D32"></a-sphere>
+        
+        <!-- Tree 2 -->
+        <a-cylinder position="8 1 -5" radius="0.3" height="2" color="#8D6E63"></a-cylinder>
+        <a-sphere position="8 3 -5" radius="1.2" color="#2E7D32"></a-sphere>
+
+        <!-- Tree 3 -->
+        <a-cylinder position="-10 1 -10" radius="0.3" height="2" color="#8D6E63"></a-cylinder>
+        <a-sphere position="-10 3 -10" radius="1.2" color="#2E7D32"></a-sphere>
+
+        <!-- Tree 4 -->
+        <a-cylinder position="10 1 -10" radius="0.3" height="2" color="#8D6E63"></a-cylinder>
+        <a-sphere position="10 3 -10" radius="1.2" color="#2E7D32"></a-sphere>
+
+
+      </a-entity>
+
+      
+
+    </a-scene>
+
+
+</body>
+</html>
+
